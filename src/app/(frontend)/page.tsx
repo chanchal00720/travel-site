@@ -1,8 +1,10 @@
+import Link from 'next/link'
 import { getPayload } from 'payload'
 import React from 'react'
 
 import config from '@/payload.config'
 import type { Destination, Media, Review, Tour } from '@/payload-types'
+import { BookingForm } from './BookingForm'
 import { ReviewForm } from './ReviewForm'
 import './styles.css'
 
@@ -57,6 +59,7 @@ export default async function HomePage() {
         <nav className="navLinks">
           <a href="#destinations">Destinations</a>
           <a href="#tours">Tours</a>
+          <a href="#book">Book Now</a>
           <a href="#reviews">Reviews</a>
           <a className="navCta" href={payloadConfig.routes.admin}>
             Admin Panel
@@ -107,7 +110,11 @@ export default async function HomePage() {
               {destinations.map((dest) => {
                 const imgUrl = getMediaUrl(dest.image)
                 return (
-                  <article className="card" key={dest.id}>
+                  <Link
+                    className="card cardLink"
+                    href={`/destinations/${dest.slug}`}
+                    key={dest.id}
+                  >
                     <div className="cardMedia">
                       {imgUrl ? (
                         <img alt={dest.title} src={imgUrl} />
@@ -123,11 +130,14 @@ export default async function HomePage() {
                       </p>
                       <h3>{dest.title}</h3>
                       {dest.summary && <p className="cardText">{dest.summary}</p>}
-                      {dest.bestTimeToVisit && (
-                        <p className="cardFootnote">Best time: {dest.bestTimeToVisit}</p>
-                      )}
+                      <div className="cardFooter">
+                        <span className="cardFootnote">
+                          {dest.bestTimeToVisit ? `Best: ${dest.bestTimeToVisit}` : 'Explore'}
+                        </span>
+                        <span className="cardCtaText">View Tours →</span>
+                      </div>
                     </div>
-                  </article>
+                  </Link>
                 )
               })}
             </div>
@@ -157,7 +167,7 @@ export default async function HomePage() {
               {tours.map((tour) => {
                 const imgUrl = getMediaUrl(tour.coverImage)
                 return (
-                  <article className="card" key={tour.id}>
+                  <Link className="card cardLink" href={`/tours/${tour.slug}`} key={tour.id}>
                     <div className="cardMedia">
                       {imgUrl ? (
                         <img alt={tour.title} src={imgUrl} />
@@ -174,19 +184,37 @@ export default async function HomePage() {
                       {tour.summary && <p className="cardText">{tour.summary}</p>}
                       <div className="cardFooter">
                         <span className="price">{formatPrice(tour.price, tour.currency)}</span>
-                        {tour.maxGroupSize && (
-                          <span className="cardFootnote">Up to {tour.maxGroupSize} guests</span>
-                        )}
+                        <span className="cardCtaText">View &amp; Book →</span>
                       </div>
                     </div>
-                  </article>
+                  </Link>
                 )
               })}
             </div>
           )}
         </section>
 
-        <section className="section" id="reviews">
+        <section className="section" id="book">
+          <div className="sectionHeader">
+            <div>
+              <p className="eyebrow">Plan Your Journey</p>
+              <h2>Book a Tour Package</h2>
+            </div>
+            <a className="manageLink" href={`${payloadConfig.routes.admin}/collections/bookings`}>
+              Manage Bookings in Admin →
+            </a>
+          </div>
+          <BookingForm
+            tours={tours.map((t) => ({
+              id: String(t.id),
+              title: t.title,
+              price: t.price,
+              currency: t.currency,
+            }))}
+          />
+        </section>
+
+        <section className="section sectionAlt" id="reviews">
           <div className="sectionHeader">
             <div>
               <p className="eyebrow">Traveler Stories</p>
