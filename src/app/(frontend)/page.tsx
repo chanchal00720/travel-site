@@ -3,6 +3,7 @@ import React from 'react'
 
 import config from '@/payload.config'
 import type { Destination, Media, Review, Tour } from '@/payload-types'
+import { ReviewForm } from './ReviewForm'
 import './styles.css'
 
 export const dynamic = 'force-dynamic'
@@ -198,10 +199,7 @@ export default async function HomePage() {
 
           {reviews.length === 0 ? (
             <div className="emptyState">
-              <p>No traveler reviews yet. Add reviews in the admin panel to build trust.</p>
-              <a className="btnSecondaryDark" href={`${payloadConfig.routes.admin}/collections/reviews/create`}>
-                Add Review
-              </a>
+              <p>No traveler reviews yet. Submit one below or add it in the admin panel.</p>
             </div>
           ) : (
             <div className="grid">
@@ -211,12 +209,17 @@ export default async function HomePage() {
                   <p className="reviewComment">“{review.comment}”</p>
                   <div className="reviewAuthor">
                     <strong>{review.authorName}</strong>
-                    <span>{getTourTitle(review.tour)}</span>
+                    <span>
+                      {getTourTitle(review.tour)}
+                      {review.location ? ` · ${review.location}` : ''}
+                    </span>
                   </div>
                 </article>
               ))}
             </div>
           )}
+
+          <ReviewForm tours={tours.map((t) => ({ id: String(t.id), title: t.title }))} />
         </section>
       </main>
 

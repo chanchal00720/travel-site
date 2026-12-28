@@ -4,7 +4,7 @@ export const Reviews: CollectionConfig = {
   slug: 'reviews',
   admin: {
     useAsTitle: 'authorName',
-    defaultColumns: ['authorName', 'tour', 'rating', 'verified'],
+    defaultColumns: ['authorName', 'email', 'tour', 'rating', 'verified'],
   },
   access: {
     read: () => true,
@@ -15,6 +15,28 @@ export const Reviews: CollectionConfig = {
       name: 'authorName',
       type: 'text',
       required: true,
+    },
+    {
+      name: 'email',
+      type: 'email',
+    },
+    {
+      name: 'phone',
+      type: 'text',
+    },
+    {
+      name: 'location',
+      type: 'text',
+      admin: {
+        description: 'e.g. Mumbai, India',
+      },
+    },
+    {
+      name: 'tripDate',
+      type: 'date',
+      admin: {
+        position: 'sidebar',
+      },
     },
     {
       name: 'tour',

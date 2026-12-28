@@ -277,6 +277,13 @@ export interface Booking {
 export interface Review {
   id: string;
   authorName: string;
+  email?: string | null;
+  phone?: string | null;
+  /**
+   * e.g. Mumbai, India
+   */
+  location?: string | null;
+  tripDate?: string | null;
   tour: string | Tour;
   rating: number;
   comment: string;
@@ -487,6 +494,10 @@ export interface BookingsSelect<T extends boolean = true> {
  */
 export interface ReviewsSelect<T extends boolean = true> {
   authorName?: T;
+  email?: T;
+  phone?: T;
+  location?: T;
+  tripDate?: T;
   tour?: T;
   rating?: T;
   comment?: T;
